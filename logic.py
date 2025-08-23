@@ -1,5 +1,7 @@
 from random import randint
 import requests
+from datetime import datetime, timedelta
+from datetime import datetime
 
 class Pokemon:
     pokemons = {}
@@ -37,7 +39,7 @@ class Pokemon:
 
     # Метод класса для получения информации
     def info(self):
-        return f"Имя твоего покеомона: {self.name}"
+        return f"Имя твоего покеомона: {self.name},Здоровье твоего покемона: {self.hp}, сила твоего покемона: {self.power}. "
 
     # Метод класса для получения картинки покемона
     def show_img(self):
@@ -51,6 +53,15 @@ class Pokemon:
             self.hp += 1
             self.power += 1
             return f"Победа @{self.pokemon_trainer} над @{enemy.pokemon_trainer}! "
+def feed(self, feed_interval = 20, hp_increase = 10 ):
+    current_time = datetime.now() 
+    delta_time = timedelta(hours=feed_interval)  
+    if (current_time - self.last_feed_time) > delta_time:
+        self.hp += hp_increase
+        self.last_feed_time = current_time
+        return f"Здоровье покемона увеличено. Текущее здоровье: {self.hp}"
+    else:
+        return f"Следующее время кормления покемона: {current_time+delta_time}"        
 pokemon = Pokemon('BrrBrrPatapim')
 print(pokemon.pokemon_number)
 print(pokemon.name)
@@ -64,6 +75,15 @@ class Fighter(Pokemon):
     def info(self):
         if isinstance(self, Fighter):
             print("У тебя покемон-боец")
+    def feed(self, feed_interval = 20, hp_increase = 10 ):
+        current_time = datetime.now() 
+        delta_time = timedelta(hours=feed_interval)  
+        if (current_time - self.last_feed_time) > delta_time:
+            self.hp += hp_increase
+            self.last_feed_time = current_time
+            return f"Здоровье покемона увеличено. Текущее здоровье: {self.hp}"
+        else:
+            return f"Следующее время кормления покемона: {current_time+delta_time}"
 class Wizard(Pokemon):
     def attack(self, enemy):
         if isinstance(enemy, Wizard): # Проверка на то, что enemy является типом данных Wizard (является экземпляром класса Волшебник)
@@ -73,3 +93,12 @@ class Wizard(Pokemon):
     def info(self):
         if isinstance(self, Wizard):
             print("У тебя покемон-волшебник")
+    def feed(self, feed_interval = 20, hp_increase = 10 ):
+        current_time = datetime.now() 
+        delta_time = timedelta(hours=feed_interval)  
+        if (current_time - self.last_feed_time) > delta_time:
+            self.hp += hp_increase
+            self.last_feed_time = current_time
+            return f"Здоровье покемона увеличено. Текущее здоровье: {self.hp}"
+        else:
+            return f"Следующее время кормления покемона: {current_time+delta_time}"
