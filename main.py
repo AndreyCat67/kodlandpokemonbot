@@ -4,7 +4,7 @@ from config import token
 
 from logic import Pokemon, Wizard, Fighter
 
-bot = telebot.TeleBot("8235069389:AAHZ4HiT8O1KS-HKOwRZP7O94qn6N3ZCRps") 
+bot = telebot.TeleBot(token) 
 
 @bot.message_handler(commands=['go'])
 def start(message):
@@ -34,3 +34,9 @@ def attack_pok(message):
             bot.send_message(message.chat.id, "Сражаться можно только с покемонами")
     else:
             bot.send_message(message.chat.id, "Чтобы атаковать, нужно ответить на сообщения того, кого хочешь атаковать")
+@bot.message_handler(commands=['info'])
+def info(message):
+    if message.from_user.username in Pokemon.pokemons.keys():
+        pok = Pokemon.pokemons[message.from_user.username]
+        res = pok.info()
+        bot.send_message(message.chat.id, res)
